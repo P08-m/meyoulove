@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Branco acinzentado, bem limpo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Times New Roman', Times, serif; /* Estilo mais clássico/elegante */
+            color: #333;
+        }
+
+        .content {
+            text-align: left;
+            max-width: 80%;
+        }
+
+        .line {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease;
+        }
+
+        .line.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highlight {
+            color: #000;
+            font-weight: bold;
+            border-bottom: 2px solid #000;
+        }
+
+        #startBtn {
+            background: none;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        #startBtn:hover {
+            background: #333;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <button id="startBtn" onclick="startText()">Open message</button>
+        
+        <div class="line" id="l1">To be honest,</div>
+        <div class="line" id="l2">I've been thinking about it...</div>
+        <div class="line" id="l3">And the truth is:</div>
+        <div class="line" id="l4"><span class="highlight">I really, really like you.</span></div>
+    </div>
+
+    <script>
+        function startText() {
+            document.getElementById('startBtn').style.display = 'none';
+            
+            const lines = ['l1', 'l2', 'l3', 'l4'];
+            lines.forEach((id, index) => {
+                setTimeout(() => {
+                    document.getElementById(id).classList.add('show');
+                }, index * 1200); // Cada frase aparece após 1.2 segundos
+            });
+        }
+    </script>
+
+</body>
+</html>
